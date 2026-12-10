@@ -27,14 +27,14 @@ Il README descrive la **fase locale su PC** (Windows).
 | | Obiettivo | Responsabile |
 | :---: | :--- | :--- |
 | ☑ | Chatbot da terminale | **Massimiliano** |
-| ☑ | Sviluppare i moduli (audio, visione, tocchi) | **Diego, Gabriele** |
+| ☑ | Sviluppare il modulo (audio) | **Diego, Gabriele** |
 | ☑ | Progettare AI (personalità, umorismo, sentimenti) | **Diego** |
 | ☑ | Addestrare / affinare le risposte | **Massimiliano** |
 | ☑ | Testing PC locale | **Tutti, ognuno sul proprio modulo** |
 | ☑ | Integrare i moduli in un unico programma | **Massimiliano** |
 | ☑ | Trovare componenti e fare la lista con i costi | **Tutti, ognuno per la propria area** |
-| ☑ | Progettazione fisica (case, display) | **Niccolò** |
-| ☐ | Implementazione fisica (assemblaggio) | **Niccolò, con tutti** |
+| ☑ | Progettazione fisica (case, display) | **Niccolò, Gabriele** |
+| ☐ | Implementazione fisica (assemblaggio) | **Tutti** |
 | ☐ | Testing fisico | **Tutti** |
 
 ## Idee chiave
