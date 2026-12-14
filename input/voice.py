@@ -67,6 +67,10 @@ class Voice:
             beam_size=self.beam_size,
             language=self.language,
         )
+
+        if info.language != "it" and info.language != "en":
+            return "Non ho capito, ripeti per favore."
+        
         text = " ".join(segment.text for segment in segments)
         print(
             f"Detected language: {info.language} "
