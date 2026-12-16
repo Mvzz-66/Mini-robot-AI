@@ -1,5 +1,3 @@
-# server.py
-
 import os
 import secrets
 import tempfile
@@ -8,7 +6,7 @@ from fastapi import FastAPI, UploadFile, File, Header, HTTPException, Depends
 from fastapi.responses import FileResponse, Response
 from starlette.background import BackgroundTask
 
-from input.voice import Voice
+from input.voice import Voice, MSG_NON_CAPITO
 from robot import brain
 
 from dotenv import load_dotenv
@@ -27,6 +25,18 @@ def check_key(x_api_key: str = Header(default="")):
         raise HTTPException(status_code=401, detail="API key non valida")
 
 
+def risposta_audio(testo: str, stato: str, intensita: str) -> FileResponse:
+    """TTS e invio del wav (poi viene cancellato).
+    Stato e intensità viaggiano negli header, il client cambia il volto."""
+    out_path = voice.synthesize(testo)
+    return FileResponse(
+        out_path,
+        media_type="audio/wav",
+        headers={"X-AI-State": stato, "X-AI-Intensity": intensita},
+        background=BackgroundTask(os.remove, out_path),
+    )
+
+
 @app.post("/talk", dependencies=[Depends(check_key)])
 def talk(file: UploadFile = File(...)):
     # 1. salva il wav ricevuto
@@ -40,6 +50,10 @@ def talk(file: UploadFile = File(...)):
     finally:
         os.remove(in_path)
 
+    # lingua non ammessa: risposta immediata, senza LLM
+    if domanda is None:
+        return risposta_audio(MSG_NON_CAPITO, "curious", "lieve")
+
     print("Tu:", domanda)
     if not domanda:
         return Response(status_code=204)  # nessun parlato rilevato
@@ -51,15 +65,5 @@ def talk(file: UploadFile = File(...)):
     intensita = risultato["intensity"]    # lieve, media, forte
     print(f"BMO: {risposta} | stato: {stato} ({intensita})")
 
-    # 4. TTS e invio del wav (poi viene cancellato)
-    #    stato e intensità viaggiano negli header, il client cambia il volto
-    out_path = voice.synthesize(risposta)
-    return FileResponse(
-        out_path,
-        media_type="audio/wav",
-        headers={
-            "X-AI-State": stato,
-            "X-AI-Intensity": intensita,
-        },
-        background=BackgroundTask(os.remove, out_path),
-    )
+    # 4. risposta vocale
+    return risposta_audio(risposta, stato, intensita)
