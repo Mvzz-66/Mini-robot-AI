@@ -29,6 +29,9 @@ def higher_pitch(src, dst, factor=1.25):
         o.writeframes(frames)
 
 
+LINGUE_AMMESSE = ("it", "en")
+MSG_NON_CAPITO = "Non ho capito, puoi ripetere per favore?"
+
 class Voice:
 
     def __init__(self):
@@ -61,22 +64,20 @@ class Voice:
         return audio.flatten()
 
     def voiceRec(self, audio):
-        """Trascrive un array numpy (o un file audio) in testo."""
+        """Trascrive l'audio. Restituisce None se la lingua non è ammessa."""
         segments, info = self.whisper_model.transcribe(
             audio,
             beam_size=self.beam_size,
-            language=self.language,
-        )
-
-        if info.language != "it" and info.language != "en":
-            return "Non ho capito, ripeti per favore."
-        
-        text = " ".join(segment.text for segment in segments)
+            language=None,  # sempre rilevamento automatico
+        )   
         print(
             f"Detected language: {info.language} "
             f"(probability: {info.language_probability:.2f})"
-        )
-        return text.strip()
+        )   
+        # si esce subito, senza nemmeno trascrivere
+        if info.language not in LINGUE_AMMESSE:
+            return None 
+        return " ".join(segment.text for segment in segments).strip()
 
     # -------------------------
     # TEXT TO SPEECH
