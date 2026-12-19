@@ -98,18 +98,7 @@ Le impostazioni dei modelli (STT, TTS, LLM, prompt di BMO) sono in `robot/config
 
 ### Come funziona
 
-```
-Raspberry (client)                          PC (server)
-──────────────────                          ───────────────────────────
-microfono
-  └─ Vosk: aspetta "ciao BMO"
-  └─ registra la domanda
-  └─ POST /talk (wav + X-API-Key) ────────► Whisper: audio → testo
-                                            Ollama: testo → risposta + emozione
-                                            Piper: risposta → audio
-altoparlante  ◄──── wav + X-AI-State ────── (header con emozione e intensità)
-display: cambia il volto in base all'emozione
-```
+<img width="2860" height="940" alt="architettura" src="https://github.com/user-attachments/assets/a2c6b390-c18f-4625-8f03-b5a8cb0c4688" />
 
 Requisiti comuni:
 
