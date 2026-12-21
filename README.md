@@ -14,34 +14,18 @@ Il robot (BMO) funziona con due parti che comunicano in rete locale:
 
 ## Indice
 
-1. [Obiettivi](#obiettivi)
-2. [Idee chiave](#idee-chiave)
-3. [Divisione del lavoro](#divisione-del-lavoro)
-4. [Tecnologie utilizzate](#tecnologie-utilizzate)
-5. [Installazione](#installazione)
+1. [Idee chiave](#idee-chiave)
+2. [Divisione del lavoro](#divisione-del-lavoro)
+3. [Tecnologie utilizzate](#tecnologie-utilizzate)
+4. [Installazione](#installazione)
    - [Come funziona](#come-funziona)
    - [PC (server)](#1-pc-server)
    - [Raspberry (client)](#2-raspberry-client)
    - [Modalità solo PC (test)](#modalità-solo-pc-test)
-6. [Problemi comuni](#problemi-comuni)
-7. [Risorse](#risorse)
+5. [Problemi comuni](#problemi-comuni)
+6. [Risorse](#risorse)
 
 ---
-
-## Obiettivi
-
-| | Obiettivo | Responsabile |
-| :---: | :--- | :--- |
-| ☑ | Chatbot da terminale | **Massimiliano** |
-| ☑ | Sviluppare il modulo (audio) | **Diego, Gabriele** |
-| ☑ | Progettare AI (personalità, umorismo, sentimenti) | **Diego** |
-| ☑ | Addestrare / affinare le risposte | **Massimiliano** |
-| ☑ | Testing PC locale | **Tutti, ognuno sul proprio modulo** |
-| ☑ | Integrare i moduli in un unico programma | **Massimiliano** |
-| ☑ | Trovare componenti | **Tutti** |
-| ☑ | Progettazione fisica (case, display) | **Niccolò, Gabriele** |
-| ☐ | Implementazione fisica (assemblaggio) | **Tutti** |
-| ☐ | Testing fisico | **Tutti** |
 
 ## Idee chiave
 
