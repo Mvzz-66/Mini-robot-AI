@@ -247,7 +247,7 @@ cd Mini-robot-AI
 python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
-pip install sounddevice soundfile numpy requests vosk pillow psutil
+pip install sounddevice soundfile numpy requests vosk pillow psutil python-dotenv
 ```
 
 > `psutil` serve solo per mostrare il volto "batteria in scarica" e il programma funziona anche senza.
@@ -286,13 +286,23 @@ Aprire `rasberry/bmo.py` e modificare, nella parte `CONFIGURAZIONE` in alto:
 
    Usare il numero della riga del microfono (quello con `in` maggiore di 0).
 
-3. **Chiave API**: impostarla come variabile d'ambiente, con **lo stesso valore** del file `.env` del PC:
+3. **Chiave API**: non va scritta in `bmo.py`. Creare un file `.env` nella cartella principale del progetto partendo dall'esempio:
 
    ```bash
-   export BMO_API_KEY="la_tua_chiave"
+   cp .env.example .env
+   chmod 600 .env
+   nano .env
    ```
 
-   Per averla sempre disponibile, aggiungere la stessa riga a `~/.bashrc`.
+   e inserire **lo stesso valore** del file `.env` del PC:
+
+   ```
+   BMO_API_KEY=la_tua_chiave
+   ```
+
+   Il file `.env` è escluso da Git: `git pull` non lo scarica, quindi va creato a mano su ogni dispositivo. La chiave va condivisa in privato.
+
+   > Se `BMO_API_KEY` è già impostata nell'ambiente (es. in `~/.bashrc`), quel valore ha la precedenza sul `.env`.
 
 #### 2.6 Verificare il collegamento con il PC
 
@@ -341,6 +351,7 @@ Registra 5 secondi dal microfono del PC, risponde con l'altoparlante del PC e si
 | Errore | Soluzione |
 | :--- | :--- |
 | `RuntimeError: Imposta la variabile d'ambiente BMO_API_KEY` (server) | Manca il file `.env` nella cartella principale o non contiene `BMO_API_KEY=...` (punto 1.7). |
+| `Chiave API mancante!` (Raspberry) | Manca il file `.env` nella cartella principale o non contiene `BMO_API_KEY=...` (punto 2.5). |
 | `ModuleNotFoundError: No module named 'dotenv'` | Il pacchetto si installa con `pip install python-dotenv`. |
 | `No module named 'robot'` o `'input'` | Lanciare il server o `main.py` dalla cartella principale, non da una sottocartella. |
 | `Failed to connect to Ollama` | Ollama non è avviato: aprirlo dal menu Start o eseguire `ollama serve`. |

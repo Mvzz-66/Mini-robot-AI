@@ -68,7 +68,8 @@ class Voice:
         segments, info = self.whisper_model.transcribe(
             audio,
             beam_size=self.beam_size,
-            language=None,  # sempre rilevamento automatico
+            language=self.language,  # sempre rilevamento automatico
+            vad_filter=True,
         )   
         print(
             f"Detected language: {info.language} "

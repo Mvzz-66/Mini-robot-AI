@@ -13,6 +13,7 @@ import re
 import time
 from vosk import Model, KaldiRecognizer
 from PIL import Image, ImageTk   # pip install pillow
+from dotenv import load_dotenv   # pip install python-dotenv
 
 
 # ============================================================
@@ -21,7 +22,10 @@ from PIL import Image, ImageTk   # pip install pillow
 SERVER = "http://172.16.13.189:8000/talk"
 
 
-API_KEY = os.environ.get("BMO_API_KEY", "fT54Oae50vbaPcXVlKn-kf1lC0dYRoveGoiIw7UlaBw")
+load_dotenv()   # legge BMO_API_KEY dal file .env (non caricato su git)
+API_KEY = os.environ.get("BMO_API_KEY")
+if not API_KEY:
+    raise Exception("Chiave API mancante! Imposta la variabile d'ambiente BMO_API_KEY.")
 
 NUMERO_MICROFONO = 1      # indice del microfono (sd.query_devices())
 SILENZIO_FINE = 1.5       # secondi di pausa che chiudono la domanda
@@ -32,6 +36,7 @@ MAX_SECONDI_FRASE = 30    # limite di sicurezza del buffer in attesa
 # ------------------------------------------------------------
 COLORE_SFONDO_VOLTO = "#C0F9DE"
 SCHERMO_INTERO = True     # F11 = schermo intero on/off, Esc = esci dallo schermo intero
+RUOTA_180 = True          # volto capovolto, per lo schermo montato sottosopra
 SALVA_TRASCRIZIONE = True # continua a scrivere trascrizione.txt (senza mostrarla)
 
 SECONDI_EMOZIONE = 6      # quanto resta l'emozione DOPO che BMO ha finito di parlare
@@ -248,7 +253,10 @@ def carica_sprite():
             print("Sprite mancante:", percorso)
             continue
 
-        originali[nome] = Image.open(percorso).convert("RGBA")
+        immagine = Image.open(percorso).convert("RGBA")
+        if RUOTA_180:
+            immagine = immagine.transpose(Image.Transpose.ROTATE_180)
+        originali[nome] = immagine
 
 
 def ridimensiona_sprite(larghezza, altezza):
